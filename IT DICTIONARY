@@ -1,0 +1,127 @@
+import java.util.Scanner;
+
+public class IT_Dictionary {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        String[] aToK = {
+            "Algorithm:(noun) sYtep-by-step procedure for solving a problem",
+            "Application:(noun) refers to a computer program designed to perform specific tasks",
+            "Application:(noun) can also refer to software used by end-users",
+            "Backup:(noun) copy of data stored for recovery purposes",
+            "Bandwidth:(noun) maximum data transfer rate of network",
+            "Binary:(noun) number system using only 0 and 1",
+            "Bug:(noun) error or flaw in software program",
+            "Cache:(noun) small high-speed storage that improves data access time",
+            "Client:(noun) computer that requests services from a server",
+            "Cloud Computing:(noun) delivery of computing services over internet",
+            "Command Line Interface:(noun) interface that uses text commands",
+            "Compiler:(noun) program that translates source code into machine code",
+            "CPU:(noun) central processing unit, brain of computer",
+            "Database:(noun) organized collection of structured information",
+            "Database Management System:(noun) software used to manage databases",
+            "Debugging:(noun) process of finding and fixing errors in code",
+            "Decryption:(noun) process of converting encoded data back to original form",
+            "Download:(verb) transfer data from internet to device",
+            "Encryption:(noun) process of converting data into code to prevent unauthorized access",
+            "File:(noun) collection of data stored in computer",
+            "Firewall:(noun) security system that monitors and controls network traffic",
+            "Folder:(noun) container used to organize files",
+            "Graphical User Interface:(noun) interface that uses visual elements like icons and windows",
+            "Hardware:(noun) physical components of a computer system",
+            "Interpreter:(noun) program that executes code line by line",
+            "IP Address:(noun) unique identifier assigned to a device on a network"
+        };
+
+        String[] lToW = {
+            "LAN:(noun) local area network covering small geographic area",
+            "Machine Code:(noun) binary instructions executed by computer",
+            "Malware:(noun) malicious software designed to harm systems",
+            "Network:(noun) group of interconnected computers",
+            "Open Source:(noun) software with source code available for modification",
+            "Operating System:(noun) software that manages computer hardware and software resources",
+            "Phishing:(noun) attempt to steal sensitive information by pretending to be trustworthy",
+            "Protocol:(noun) set of rules for data communication",
+            "Query:(noun) request for data from a database",
+            "RAM:(noun) random access memory used for temporary data storage",
+            "ROM:(noun) read-only memory that stores permanent data",
+            "Server:(noun) computer that provides resources to other computers",
+            "Software:(noun) collection of programs and instructions for a computer",
+            "Source Code:(noun) human-readable instructions written by programmer",
+            "Upload:(verb) transfer data from device to internet",
+            "URL:(noun) address used to access resources on internet",
+            "User Interface:(noun) means by which user interacts with system",
+            "Virus:(noun) type of malware that spreads between computers",
+            "WAN:(noun) wide area network covering large geographic area"
+        };
+
+        String[][] allTerms = {aToK, lToW};
+
+        while (true) {
+            System.out.print("\nEnter IT term: ");
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) continue;
+
+            String def = findDefinition(allTerms, input);
+
+            if (def != null) {
+                System.out.println(input + " - " + def);
+                System.out.println("Word is in the vocabulary");
+            } else {
+                String[] sug = findSuggestions(allTerms, input.toLowerCase().charAt(0));
+
+                if (sug.length > 0) {
+                    System.out.println("Matches:");
+                    for (String s : sug) System.out.println("- " + s);
+
+                    System.out.print("Choose word: ");
+                    String def2 = findDefinition(allTerms, scanner.nextLine().trim());
+
+                    System.out.println(def2 != null ? "Definition: " + def2
+                                                   : "Not in suggestions.");
+                } else {
+                    System.out.println("That word is not in the vocabulary");
+                }
+            }
+
+            while (true) {
+                System.out.print("\nSearch again? (Y/N): ");
+                String c = scanner.nextLine().trim().toLowerCase();
+
+                if (c.equals("y") || c.equals("yes")) break;
+                if (c.equals("n") || c.equals("no")) {
+                    System.out.println("Thank you!");
+                    scanner.close();
+                    return;
+                }
+                System.out.println("Wrong key. Type Y or N.");
+            }
+        }
+    }
+
+    private static String findDefinition(String[][] data, String term) {
+        for (String[] arr : data)
+            for (String e : arr) {
+                String[] p = e.split(":", 2);
+                if (p[0].equalsIgnoreCase(term)) return p[1];
+            }
+        return null;
+    }
+
+    private static String[] findSuggestions(String[][] data, char c) {
+        String[] temp = new String[50];
+        int i = 0;
+
+        for (String[] arr : data)
+            for (String e : arr) {
+                String t = e.split(":", 2)[0];
+                if (!t.isEmpty() && Character.toLowerCase(t.charAt(0)) == c)
+                    temp[i++] = t;
+            }
+
+        String[] res = new String[i];
+        System.arraycopy(temp, 0, res, 0, i);
+        return res;
+    }
+}
